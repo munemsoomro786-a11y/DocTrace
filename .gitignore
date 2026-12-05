@@ -1,0 +1,11 @@
+# Runtime data
+data/
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.log
+.vscode/
+.idea/
+node_modules/
