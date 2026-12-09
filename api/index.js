@@ -16,9 +16,10 @@ const {
 
 function getRoutePath(req) {
   const parsed = new URL(req.url || '/', 'http://localhost');
-  const routeParam = parsed.searchParams.get('route');
+  const qRoute = req.query && req.query.route;
+  const routeParam = Array.isArray(qRoute) ? qRoute.join('/') : (qRoute || parsed.searchParams.get('route'));
   if (routeParam) {
-    return '/' + routeParam.replace(/^\/+|\/+$/g, '');
+    return '/' + String(routeParam).replace(/^\/+|\/+$/g, '');
   }
   return parsed.pathname.replace(/^\/api/, '').replace(/\/+$/, '') || '/';
 }
