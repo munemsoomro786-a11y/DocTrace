@@ -5,7 +5,7 @@ const path = require('path');
 const apiHandler = require('./api/index');
 
 const PORT = Number(process.env.PORT) || 8099;
-const ROOT = __dirname;
+const PUBLIC_DIR = path.join(__dirname, 'public');
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -26,22 +26,10 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  // 2. Block private directories and backend source from static serving
-  if (
-    urlPath.startsWith('/data') ||
-    urlPath.startsWith('/.git') ||
-    urlPath === '/server.js' ||
-    urlPath === '/package.json'
-  ) {
-    res.statusCode = 403;
-    res.end('Forbidden');
-    return;
-  }
-
-  // 3. Static Files
+  // 2. Static Files from public/
   const relPath = urlPath === '/' ? 'index.html' : urlPath.replace(/^\/+/, '');
-  const resolved = path.resolve(ROOT, relPath);
-  if (!resolved.startsWith(ROOT)) {
+  const resolved = path.resolve(PUBLIC_DIR, relPath);
+  if (!resolved.startsWith(PUBLIC_DIR)) {
     res.statusCode = 403;
     res.end('Forbidden');
     return;
